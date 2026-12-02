@@ -1,1 +1,1 @@
-web: gunicorn server_agent:app --bind 0.0.0.0:$PORT
+web: gunicorn server_router:app --bind 0.0.0.0:$PORT
