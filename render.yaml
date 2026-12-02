@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: al-business-guc-agenti
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn server_agent:app --bind 0.0.0.0:$PORT
+    healthCheckPath: /status
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
